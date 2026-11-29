@@ -50,6 +50,10 @@ Requirements: Linux, KDE Plasma 6 (`qdbus6`, `kwriteconfig6`, `kreadconfig6`) fo
   `browser-login`, `captcha-handoff`, `browser-status` kept their names). Its deployment-specific notes moved to the
   owner's own ops repo, and the private plugin was retired.
 
+## Complementary plugins
+
+- [`kde-agent-workspace`](https://github.com/danielrosehill/Claude-KDE-Agent-Workspace-Plugin): Give Claude its own KDE Plasma virtual desktop, or a headless sandbox KWin on a private bus: list desktops, create a…
+
 ## License
 
 MIT
