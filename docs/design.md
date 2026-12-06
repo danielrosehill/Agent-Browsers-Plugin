@@ -28,8 +28,8 @@ things together:
 - `danielrosehill/Chrome-To-Agent-Browser-Login-Sync` (private): copies Chrome profile cookies into Playwright
   storage state for the local browser (`targets/firefox/launch.sh <name>`). Decide: depend on it as an optional
   `login_source.kind = "chrome-cookies"` backend, or fold a generic version in.
-- `danielrosehill/Claude-KDE-Agent-Workspace-Plugin` (**public**, `../Claude-KDE-Agent-Workspace-Plugin`):
-  creates the agent desktop, `scripts/kagent.py` (KWin scripting over D-Bus: list windows, move, capture,
+- `danielrosehill/Claude-KDE-Plasma-Plugin` (**public**, `../Claude-KDE-Plasma-Plugin`; the agent workspace
+  skills were folded in from Claude-KDE-Agent-Workspace-Plugin on 2026-12-06): creates the agent desktop, `scripts/kagent.py` (KWin scripting over D-Bus: list windows, move, capture,
   AT-SPI input). Reuse it as a dependency, or move the browser-specific parts here. Keep the two from overlapping.
 - `scripts/kde-browser-workspace.sh` here is copied as-is from the private plugin's
   `scripts/local-browser-workspace.sh` (no personal data in it). It writes the KWin rule

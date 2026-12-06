@@ -26,7 +26,7 @@ Candidates, none tested yet (the owner stopped the first attempt so it could mov
    of its options, switch or bring here, is what we want, so probably not.
 3. Stop the activation at the source: launch the Playwright browser without `-foreground` (custom executable
    wrapper or launch options in the Playwright MCP config), or run it in a nested/headless compositor and view it
-   another way. `kde-agent-workspace` already has a headless-KWin "sandbox" mode on a private bus that may
+   another way. `kde-plasma` (agent workspace skills, `use-sandbox`) already has a headless-KWin "sandbox" mode on a private bus that may
    solve this for free.
 4. A small KWin script (loaded persistently) that on `windowActivated` of class X on the agent desktop
    switches `workspace.currentDesktop` straight back. Last resort; it would flicker.

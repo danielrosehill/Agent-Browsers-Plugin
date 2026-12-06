@@ -52,7 +52,7 @@ Requirements: Linux, KDE Plasma 6 (`qdbus6`, `kwriteconfig6`, `kreadconfig6`) fo
 
 ## Complementary plugins
 
-- [`kde-agent-workspace`](https://github.com/danielrosehill/Claude-KDE-Agent-Workspace-Plugin): Give Claude its own KDE Plasma virtual desktop, or a headless sandbox KWin on a private bus: list desktops, create a…
+- [`kde-plasma`](https://github.com/danielrosehill/Claude-KDE-Plasma-Plugin) (agent workspace skills, formerly `kde-agent-workspace`): Give Claude its own KDE Plasma virtual desktop, or a headless sandbox KWin on a private bus: list desktops, create a…
 
 ## License
 
