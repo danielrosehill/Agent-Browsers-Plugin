@@ -13,6 +13,30 @@ description: How to drive an agent browser through a Playwright-style MCP (navig
   (or add one tab). Don't open a new isolated context or a second browser for a new task.
 - `$PLUGIN/scripts/local-browsers.sh` lists every Playwright-managed browser on this machine with its age and
   owning MCP. Note the PIDs that exist before you start, so you know at the end which ones are yours.
+- **Load this skill before the first browser call**, not after the desktop is cluttered.
+- **Never call `browser.newContext()`, `launch()` or `context.newPage()` in `browser_run_code_unsafe` on a local
+  (headed) browser.** In Firefox each new context is a separate window on the user's desktop, `browser_tabs` does not
+  list it, and `browser_close` does not close it. Use the `page` you are given.
+
+## Testing a page (phone size, taps, several cases): headless, no windows
+
+Checking how your own site behaves needs no login and nothing on screen. Use a headless browser, such as the gateway's
+`playwright` server (`toolbox__call_tool playwright__browser_run_code_unsafe`; it reaches tailnet addresses). There a new
+context is invisible, and it is the only way to get touch emulation (`isMobile`, `hasTouch`). Run one context at a time and
+close it in `finally`, because a failed tap or a timeout skips any close at the end of the script:
+
+```js
+async (page) => {
+  const ctx = await page.context().browser().newContext({ viewport: { width: 393, height: 830 }, isMobile: true, hasTouch: true });
+  try {
+    const p = await ctx.newPage();
+    p.setDefaultTimeout(5000); // well under the tool's own timeout
+    // goto, tap, evaluate
+  } finally { await ctx.close(); }
+}
+```
+
+If only the width matters, `browser_resize` on the existing tab is enough.
 
 ## Driving
 
@@ -32,9 +56,14 @@ than navigating one they have open. Never log out or clear site data: those sess
 
 ## When done (always, also on failure or a change of plan)
 
+0. If any script made extra contexts, close them first (they are invisible to `browser_tabs`):
+   `async (page) => { const own = page.context(); for (const c of own.browser().contexts()) if (c !== own) await c.close(); }`
 1. Close every tab you opened: `browser_tabs` `close`, then `browser_close` on the last one. With Playwright
    MCP 0.0.85, closing the last tab ends the browser process (confirmed 2026-11-15).
 2. Local: `local-browsers.sh` again. Any browser that wasn't there at the start and is still running is a
    leftover: close it through its MCP, or `local-browsers.sh kill <pid>` if its MCP is gone. Leave browsers that predate the task alone.
 3. If you switched the user's view (`show-me`), offer to switch back.
 4. Exception: the user asked to keep it open. Then say it's still open.
+5. A call the user interrupts, or that times out, still leaves its windows open. Run steps 0-2 straight after it.
+
+Added 2026-12-28, after an agent opened a new Firefox window per test case and a timeout left them on the user's desktop.
