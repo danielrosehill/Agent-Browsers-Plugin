@@ -13,6 +13,7 @@ description: How to drive an agent browser through a Playwright-style MCP (navig
   (or add one tab). Don't open a new isolated context or a second browser for a new task.
 - `$PLUGIN/scripts/local-browsers.sh` lists every Playwright-managed browser on this machine with its age and
   owning MCP. Note the PIDs that exist before you start, so you know at the end which ones are yours.
+  Kill any with `"mcp": null` straight away: they are leftovers from an earlier session.
 - **Load this skill before the first browser call**, not after the desktop is cluttered.
 - **Never call `browser.newContext()`, `launch()` or `context.newPage()` in `browser_run_code_unsafe` on a local
   (headed) browser.** In Firefox each new context is a separate window on the user's desktop, `browser_tabs` does not
@@ -61,7 +62,10 @@ than navigating one they have open. Never log out or clear site data: those sess
 1. Close every tab you opened: `browser_tabs` `close`, then `browser_close` on the last one. With Playwright
    MCP 0.0.85, closing the last tab ends the browser process (confirmed 2026-11-15).
 2. Local: `local-browsers.sh` again. Any browser that wasn't there at the start and is still running is a
-   leftover: close it through its MCP, or `local-browsers.sh kill <pid>` if its MCP is gone. Leave browsers that predate the task alone.
+   leftover: close it through its MCP, or `local-browsers.sh kill <pid>` if its MCP is gone. **`"mcp": null` means no
+   agent is driving it: kill it even if it predates your task.** Leave alone only older browsers that still have an `mcp`.
+   KDE session restore reopens agent browsers left running at logout as blank "Nightly" windows with `--sm-client-id`
+   and no MCP, one window per leftover, at every login (seen 2026-12-31: three windows, one PID).
 3. If you switched the user's view (`show-me`), offer to switch back.
 4. Exception: the user asked to keep it open. Then say it's still open.
 5. A call the user interrupts, or that times out, still leaves its windows open. Run steps 0-2 straight after it.
