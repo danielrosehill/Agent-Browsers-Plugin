@@ -1,9 +1,17 @@
 ---
 name: drive-browser
-description: How to drive an agent browser through a Playwright-style MCP (navigate, snapshot, act by ref) without leaving a mess. For local browsers, reuse what's open, never launch extras, and close everything you opened when done. Use for any web task on an agent browser ("use your browser", "check the page", "log in and look"), after pick-browser.
+description: Close every browser you open, before you reply. How to drive an agent browser through a Playwright-style MCP (navigate, snapshot, act by ref); for local browsers, reuse what's open and never launch extras. Use for any web task on an agent browser ("use your browser", "check the page", "log in and look"), after pick-browser.
 ---
 
 # Drive an agent browser
+
+> **CLOSE EVERY BROWSER YOU OPEN. The task is not finished while one is still open.**
+> - Close it **as soon as you have what you needed from it**: before you reply, before you ask the user a question, and
+>   before you switch to another browser (such as the user's own Chrome). Don't save it for the end of the task: a
+>   multi-turn task may never reach "the end".
+> - Then run `local-browsers.sh`. Done means it lists nothing of yours and nothing with `"mcp": null`.
+> - The only exception is a page the user has to act on (a sign-in, a final check). Keep that one tab, say it is open,
+>   and close it once they are done.
 
 `$PLUGIN` below is this plugin's root: two directories above this skill's base directory. Every script prints JSON.
 
@@ -69,5 +77,9 @@ than navigating one they have open. Never log out or clear site data: those sess
 3. If you switched the user's view (`show-me`), offer to switch back.
 4. Exception: the user asked to keep it open. Then say it's still open.
 5. A call the user interrupts, or that times out, still leaves its windows open. Run steps 0-2 straight after it.
+
+Added 2027-01-01: an agent did a lookup in the agent browser, moved on to the user's Chrome and replied several times
+with the first window still open, next to a leftover from session restore. It had not loaded this skill, and the close
+step only said "when done". Hence the rule at the top.
 
 Added 2026-12-28, after an agent opened a new Firefox window per test case and a timeout left them on the user's desktop.
